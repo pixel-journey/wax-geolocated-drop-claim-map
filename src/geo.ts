@@ -29,4 +29,16 @@ export function insideBox(lat: number, lon: number, box: Box): { inside: boolean
   return { inside, reason: inside ? "inside the box" : "outside the box" };
 }
 
+/** True when the point is inside and sits on a bound. Edges are inside. GPS is not read. */
+export function isOnEdge(lat: number, lon: number, box: Box): { ok: false; reason: string } | { ok: true; onEdge: boolean } {
+  const row = insideBox(lat, lon, box);
+  if (row.reason.startsWith("lat ") || row.reason.startsWith("lon ") || row.reason.startsWith("south ") || row.reason.startsWith("north ") || row.reason.startsWith("west ") || row.reason.startsWith("east ") || row.reason === "the box is inverted") {
+    return { ok: false, reason: row.reason };
+  }
+  const onEdge =
+    row.inside &&
+    (lat === box.south || lat === box.north || lon === box.west || lon === box.east);
+  return { ok: true, onEdge };
+}
+
 export const SAMPLE_BOX: Box = { south: 36_000_000, north: 44_000_000, west: -10_000_000, east: 4_000_000 };
