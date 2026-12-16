@@ -42,3 +42,24 @@ export function isOnEdge(lat: number, lon: number, box: Box): { ok: false; reaso
 }
 
 export const SAMPLE_BOX: Box = { south: 36_000_000, north: 44_000_000, west: -10_000_000, east: 4_000_000 };
+
+/**
+ * Span is east − west (and north − south).
+ * The inclusive count is the span plus one, because edges are inside.
+ * An inverted box is refused. This does not wrap past 180 degrees.
+ */
+export function boxSpan(
+  box: Box,
+): { ok: false; reason: string } | { ok: true; widthSpan: number; heightSpan: number; widthCount: number; heightCount: number } {
+  const probe = insideBox(box.south, box.west, box);
+  if (probe.reason !== "inside the box") return { ok: false, reason: probe.reason };
+  const widthSpan = box.east - box.west;
+  const heightSpan = box.north - box.south;
+  return {
+    ok: true,
+    widthSpan,
+    heightSpan,
+    widthCount: widthSpan + 1,
+    heightCount: heightSpan + 1,
+  };
+}

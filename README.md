@@ -18,6 +18,8 @@ The earlier README described a live product. This tree does not ship that.
 
 The course is [EDUCATION.md](EDUCATION.md). `npm test` runs the rules. `npm run dev` opens the page.
 
+The sample longitude span is `14000000`. The inclusive count is `14000001`. A point has span `0` and count `1`. [SPAN-IS-NOT-THE-COUNT.md](SPAN-IS-NOT-THE-COUNT.md).
+
 ## Queries
 
 `executed` is false. This repo did not call any host. No transaction is invented.

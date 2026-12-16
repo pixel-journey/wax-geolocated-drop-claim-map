@@ -59,6 +59,10 @@ A box that crosses the date line is **inverted** here, not wrapped. Production p
 
 ---
 
+## Span is not the count
+
+The sample box spans `14000000` microdegrees of longitude and contains `14000001`. A single point has span `0` and count `1`. [SPAN-IS-NOT-THE-COUNT.md](SPAN-IS-NOT-THE-COUNT.md).
+
 ## Masterclass
 
 Nothing here reads GPS, claims a drop, or draws a map. A host that wants a real geofence still needs device location policy, consent, and anti-spoofing — outside this pure box.
