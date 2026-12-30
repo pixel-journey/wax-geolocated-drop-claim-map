@@ -23,8 +23,16 @@ describe("span is not the count of microdegrees inside", () => {
       heightCount: 1,
     });
     expect(insideBox(0, 0, point).inside).toBe(true);
-    expect(
-      boxSpan({ south: 0, north: 0, west: 170_000_000, east: -170_000_000 }).reason,
-    ).toBe("the box is inverted");
+    const inverted = boxSpan({
+      south: 0,
+      north: 0,
+      west: 170_000_000,
+      east: -170_000_000,
+    });
+    expect(inverted.ok).toBe(false);
+    if (inverted.ok) {
+      throw new Error("expected an inverted box to be refused");
+    }
+    expect(inverted.reason).toBe("the box is inverted");
   });
 });
